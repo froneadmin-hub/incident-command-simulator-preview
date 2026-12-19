@@ -26,3 +26,14 @@ Simulation tests run in Node without WebGL. They cover pause/fixed-step progress
 ## Future test areas
 
 Add targeted tests before introducing each system: navigation and collision; inventory ownership; conflicting tasks; delayed mobilisation; command target validation; information boundaries; save/load; event sourcing and replay; resource/timestep invariants. Browser end-to-end testing is not configured in DEV-001.
+
+## DEV-RESET-002 manual checks
+
+- [x] Overview is the default page; every navigation entry opens its corresponding training area.
+- [x] Quick, full, unassisted and sandbox entries launch the retained scenario.
+- [x] Leaving the exercise for the suite pauses it; continuing returns to the same in-memory exercise.
+- [x] Record a decision rationale, end the exercise, enter reflection and an alternative approach, and save.
+- [x] The exercise appears in development history after reload; it shows the learner's own notes and recorded messages without scoring.
+- [x] Save an HTTP(S) guidance link; a `javascript:` URL is rejected visibly. Removal is available from the saved list.
+- [x] Change the default simulation speed and verify it persists after reload.
+- [x] Unsupported command text is explicitly reported; existing hose and status commands still work.

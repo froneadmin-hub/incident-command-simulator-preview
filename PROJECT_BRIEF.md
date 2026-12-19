@@ -1,35 +1,33 @@
-# Project brief
+# Incident Command Training Suite
 
-## Objective
+## Strategic objective
 
-Build a modular, browser-based incident command simulator that lets a user issue command-level instructions, observe personnel and incident state evolve, and review consequences. The initial focus is a UK residential fire scenario; the shared architecture is intended to support other disciplines later.
+Develop a personal, browser-based training platform that helps a UK Fire and Rescue Service incident commander practise situational awareness, decision-making, risk management, leadership, communication, resource management, delegation, joint working and reflective review.
 
-This is a personal development and learning prototype. It is not accredited, operationally validated, or a substitute for current service guidance, local procedures, qualified instruction, or formal assessment.
+The user commands the exercise. They do not control individual emergency service characters. The application is a personal learning aid, not approved operational guidance, an accredited training product, or a formal competence assessment.
 
-## Non-negotiable principles
+## Training principles
 
-- The simulation, not rendering or a language model, is authoritative for incident outcomes.
-- Incidents and tasks evolve over simulation time; instructions do not instantly resolve hazards.
-- Personnel are independent entities and visibly move to carry out tasks.
-- Information is surfaced through observations, reports, and communications rather than hidden state indicators.
-- Keep simulation time independent of frame rate and make tests reproducible.
-- Prefer modular systems that can be tested independently and reused across incident disciplines.
-- Label approximations and unvalidated assumptions; do not imply operational accuracy.
-- The core application works without a paid external service.
+- Support multiple defensible command approaches; do not score incident outcomes as competence.
+- Keep true incident state separate from information known by the commander and each participant.
+- The incident model, not the renderer or AI, is authoritative.
+- Commands and task outcomes must be based on valid model actions and scenario facts.
+- Exercise developments must be documented as model progression, scheduled scenario events, conditional events or instructor interventions.
+- During unassisted exercises, do not provide tactical guidance.
+- Debriefs should begin with the learner's reflection and distinguish observed events, simulated consequences, instructor interpretation and validated guidance.
+- Keep the core usable without a paid AI or voice service.
+- Label approximations and validation status; do not invent operational criteria.
 
-## DEV-001 scope
+## Current package
 
-Establish a runnable React/TypeScript application, evaluate and document the stack, define an initial simulation/rendering boundary, set up unit tests, and deliver an original procedural 3D residential environment. The shell includes a fixed-step incident clock, a small local command interpreter, visible crew movement, an equipment/task lifecycle, water use, fire response, and event-linked radio reports to prove the boundary is viable.
+DEV-RESET-001 audits and preserves the existing 3D incident baseline. DEV-RESET-002 moves the entry point to a personal training suite, offers launchable exercise modes, retains the incident command workspace, adds a personal notebook and reflective debrief, stores exercise history locally, and lets users save links to their own guidance.
 
-Explicitly out of scope: detailed incident command doctrine, validated fire behaviour, navigable building interiors, collision-aware pathfinding, deployment-ready appliance specifications, resource mobilisation, assessment, save/replay, and other incident disciplines.
+## Technical direction
 
-## Measurable acceptance
+TypeScript, React, Vite, Three.js, Zustand and Vitest remain appropriate. The simulation is independent of rendering and uses fixed-step time. Personal records are local to the browser. The virtual instructor, voice, provider integration, multi-discipline scenarios, authoritative knowledge model and replay are future packages, not current features.
 
-- `npm run dev` starts the app and presents an interactive 3D scene.
-- Orbit, zoom, and pan are available without issuing operational commands.
-- Simulation time advances at a fixed step, pauses, and supports 1×/2×/4× speed.
-- A hose-reel instruction moves personnel through visible task stages and causes water use and fire-state change only after deployment.
-- Radio messages reflect actual command/task state.
-- Unsupported text produces a visible error; known local commands work without external AI.
-- Simulation unit tests cover pause, task progression, resource effect, and repeatability.
-- Architecture, model assumptions, validation status, and outstanding work are documented.
+## Safety and scope
+
+No scenario content or simulation output should be treated as operationally reliable without appropriate supplied sources and qualified review. Do not claim accreditation, certification, clinical/engineering accuracy, or universal tactical correctness.
+
+See `ARCHITECTURE.md`, `DEVELOPMENT_ROADMAP.md`, `SIMULATION_MODELS.md`, `VALIDATION_REGISTER.md`, `KNOWN_LIMITATIONS.md` and `TESTING.md`.

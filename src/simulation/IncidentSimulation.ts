@@ -36,6 +36,7 @@ export interface IncidentSnapshot {
 }
 
 export type SimulationCommand =
+  | { type: 'reset' }
   | { type: 'start_hose_attack' }
   | { type: 'request_status' }
   | { type: 'pause' }
@@ -86,8 +87,17 @@ export class IncidentSimulation {
     return cloneSnapshot(this.snapshot)
   }
 
+  reset(): void {
+    this.snapshot = makeInitialSnapshot()
+    this.accumulator = 0
+    this.messageSequence = 1
+  }
+
   dispatch(command: SimulationCommand): void {
     switch (command.type) {
+      case 'reset':
+        this.reset()
+        break
       case 'start_hose_attack':
         this.startHoseAttack()
         break

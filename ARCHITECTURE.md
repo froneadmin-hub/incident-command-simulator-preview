@@ -1,45 +1,50 @@
 # Architecture
 
+## Product direction
+
+The application is a personal incident-command training suite. Training and reflection lead; the incident scene is an exercise aid, not a game. The existing React shell, procedural Three.js street, fixed-step simulation and local hose task remain in use. The revised shell introduces overview, exercise selection, skills practice, sandbox, user-supplied references, development history and local settings.
+
 ## Technology evaluation
 
-| Area | Choice | Reason and boundary |
+| Area | Choice | Boundary |
 |---|---|---|
-| Language | TypeScript | Static contracts for the evolving simulation, UI, and rendering interfaces. |
-| UI | React | Suitable for command panels and operational information; it does not own simulation outcomes. |
-| Development/build | Vite | Fast local development, static production output, and no proprietary hosting dependency. |
-| 3D | Three.js | Direct control over an original procedural scene with a modest dependency surface. React Three Fiber remains a viable alternative if scene composition becomes component-heavy. |
-| State/UI bridge | Zustand | Small store exposes immutable snapshots and commands without coupling the engine to React. |
-| Tests | Vitest | Shares the TypeScript/Vite ecosystem and can test the simulation without a browser. |
-| Physics/navigation | Deferred | DEV-001 has no collision physics or navmesh. Evaluate Rapier and Recast-based navigation when tasks need physical interaction and obstacle-aware routes; do not add them before those models exist. |
-| Persistence/workers | Deferred | IndexedDB and Web Workers are later needs once save/replay and measured simulation load justify them. |
+| Language/UI/build | TypeScript, React, Vite | Training navigation and interaction. Vite produces provider-independent static output. |
+| 3D | Three.js | Existing scene renders model snapshots; retain while it supports observable exercise context. |
+| State/UI bridge | Zustand | Commands and immutable incident snapshots; no training policy or assessment logic. |
+| Simulation tests | Vitest | Node tests for fixed-step model and persistence validation. |
+| Training record storage | Browser localStorage | Personal reflections and user links stay on device. No account sync or cloud persistence. |
+| Voice / language models | Not integrated | Future provider adapter must keep keys server-side; validated typed commands remain the only path to state mutation. |
+| Navigation physics / workers | Deferred | No navmesh, collision physics, worker, or expensive model currently warrants these dependencies. |
 
-## Runtime boundaries
+## Boundaries
 
 ```text
-React UI ──validated local commands──> Zustand adapter ──> IncidentSimulation
-   ▲                                       │                    │
-   └──────────── immutable snapshots ──────┴────────────────────┘
-                                        ▲
-Three.js renderer ──reads snapshots─────┘
+Training suite UI
+  ├─ exercise lifecycle, notebook, reflective debrief
+  ├─ validated local training-data adapter ──> browser localStorage
+  └─ typed exercise commands ──> Zustand adapter ──> IncidentSimulation
+                                                    │
+Three.js renderer <── immutable incident snapshots ─┘
 ```
 
-- `src/simulation/` contains the frame-independent incident model, fixed-step clock, task progression, and test coverage. It has no DOM, React, or Three.js imports.
-- `src/state/` adapts simulation commands/snapshots to Zustand.
-- `src/components/IncidentScene.tsx` builds procedural geometry, manages camera controls and rendering, and reads snapshots. It does not update the incident model.
-- `src/App.tsx` owns user interaction and uses requestAnimationFrame only to feed real elapsed time to the fixed-step simulation.
+- `src/training/` stores and validates user-owned training history and references. It does not judge performance.
+- `src/simulation/` is independent of React/DOM/rendering and owns incident clock, tasks, crew positions and simplified environmental state.
+- `src/state/` adapts the simulation engine to Zustand.
+- `src/components/IncidentScene.tsx` renders the procedural environment and reads state. It cannot change incident outcomes.
+- `src/App.tsx` composes suite navigation, exercise interaction, notes and debrief.
 
-## Simulation timing and determinism
+## Simulation and training record
 
-The engine advances in 1/20-second steps. Real frame gaps are capped at 0.25 seconds to avoid huge catch-up bursts; the selected speed scales accumulated simulation time. Pausing discards elapsed wall time. Current model behaviour is deterministic for the same command sequence and elapsed input; a seeded random source is not yet needed because there are no random events.
+The engine advances at a fixed 1/20-second step and caps wall-frame deltas. The model remains deterministic for equivalent inputs. Exercise records are saved only after an explicit user action at debrief; they include user reflection, alternative approach, selected development theme, recorded rationale and actual simulation communications. The application does not calculate competence scores.
 
-## Extension points
+## Planned instructor boundary
 
-Add typed domain contracts and independent model modules before introducing new incident disciplines. The next likely separations are personnel/task planning, equipment/appliance inventory, environment/compartments, communications, mobilisation, knowledge/observation, scenario configuration, and recording/replay. Systems should exchange explicit events or commands instead of mutating rendering objects.
+An eventual exercise instructor must receive only appropriately scoped participant knowledge, request structured actions through a typed validator, and receive authoritative state events back. It must not write directly to the incident engine. No AI provider or AI-generated scenario behaviour exists in this package.
 
-## Risks and alternatives
+## Architectural limitations
 
-- The direct Three.js scene is intentionally a small DEV-001 baseline. Move to React Three Fiber only if declarative component ownership reduces complexity; avoid a migration for preference alone.
-- The demo has no physics engine or navmesh. Its straight-line crew movement is not obstacle-aware and must not be presented as reliable navigation.
-- A single module currently coordinates fire and task transitions. Split bounded systems and document event contracts as the model grows.
-- No local model or external AI is needed. A future language layer may propose typed commands but must never authoritatively mutate state.
-- Hosting is static and provider-independent; production deployment can use any static host or local server.
+- The simulation is a single illustrative fire scenario, not a universal multi-discipline model.
+- Crew movement is a straight-line approximation; current environment lacks reliable navigation or collision.
+- `IncidentSimulation` is a compact demonstrator and needs decomposition into environment, tasks, personnel, resources and communication contracts before the first full exercise.
+- localStorage can be cleared by the user or browser. No export/import or cross-device backup exists yet.
+- Three.js contributes to a large initial bundle; profile and split rendering code before increasing asset complexity.

@@ -30,6 +30,17 @@ describe('IncidentSimulation', () => {
     expect(simulation.getSnapshot().elapsedSeconds).toBeCloseTo(0.4)
   })
 
+  it('resets the scenario to its initial state', () => {
+    const simulation = new IncidentSimulation()
+    simulation.dispatch({ type: 'start_hose_attack' })
+    advanceFor(simulation, 4.5)
+    simulation.dispatch({ type: 'reset' })
+
+    expect(simulation.getSnapshot().elapsedSeconds).toBe(0)
+    expect(simulation.getSnapshot().task).toBeNull()
+    expect(simulation.getSnapshot().crew[0].x).toBe(-3.1)
+  })
+
   it('moves a crew through collection and deployment before water affects fire', () => {
     const simulation = new IncidentSimulation()
     simulation.dispatch({ type: 'start_hose_attack' })

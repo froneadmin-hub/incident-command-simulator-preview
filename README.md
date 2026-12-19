@@ -1,6 +1,6 @@
-# Incident Command Simulator
+# Incident Command Training Suite
 
-A browser-based, local-first prototype for exploring the consequences of incident-command decisions. This is a personal development project, not an accredited training product or a source of operational guidance.
+A personal, local-first incident-command training prototype. The revised direction puts practice and reflection ahead of game mechanics. This is not approved operational guidance, accredited training or formal competence assessment.
 
 ## Run locally
 
@@ -11,27 +11,26 @@ npm install
 npm run dev
 ```
 
-Vite prints the local URL (normally `http://localhost:5173`). In Codespaces, forward port 5173 and open the forwarded address.
+In Codespaces, forward Vite's printed port. The public preview is published from the `incident-command-simulator-preview` repository using GitHub Pages.
 
-## Current prototype
+## Current functionality
 
-DEV-001 establishes the application shell, a procedural Three.js residential street, camera orbit/zoom/pan, a fixed-step simulation clock, and a small local command-to-task loop. Try **Deploy hose reel** or enter “deploy hose reel”; the crew collect equipment, walk to the frontage, and apply water. **Request crew report**, pause, and speed controls are functional. Fire, water, crew positions, task stages, and radio messages come from the simulation model, not the renderer.
+- Training-suite overview with links to incident exercises, command skills, sandbox, knowledge references, personal development and settings.
+- Launchable quick, full, unassisted and sandbox modes using the retained Willow Road residential fire prototype.
+- Existing Three.js environment, camera controls, fixed-step simulation, crew task progression, pause/speed controls and communications.
+- Command notebook with timestamped decision rationale; reflective debrief with alternative-approach note and user-selected development theme.
+- Local exercise records and user-provided HTTP(S) reference links in browser localStorage.
+- A transparent follow-up suggestion based only on the theme selected in the last reflection.
 
-The fire model, personnel behaviours, timings, scene assets, incident facts, and equipment assumptions are simplified placeholders. Do not use the prototype for operational decisions or formal assessment.
+The command parser recognises only the hose-reel task and crew status request. Fire behaviour, resource details, scenario events and crew movement remain illustrative, unvalidated placeholders. Voice, virtual instructor, AI, other incident disciplines and formal assessment are not implemented.
 
 ## Commands
 
 ```sh
-npm run dev       # development server
+npm run dev       # local development
 npm run build     # TypeScript checks and production bundle
-npm run test      # deterministic simulation tests
+npm run test      # simulation and training-data tests
 npm run lint      # Oxlint
 ```
 
-## Project documentation
-
-See [PROJECT_BRIEF.md](PROJECT_BRIEF.md), [ARCHITECTURE.md](ARCHITECTURE.md), [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md), [SIMULATION_MODELS.md](SIMULATION_MODELS.md), [VALIDATION_REGISTER.md](VALIDATION_REGISTER.md), [TESTING.md](TESTING.md), and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
-
-## Stack decision
-
-TypeScript, React, Vite, Three.js, Zustand, and Vitest are used for the initial browser prototype. The Three.js scene is intentionally imperative and reads simulation snapshots; React and Zustand manage the command interface and UI state. See [ARCHITECTURE.md](ARCHITECTURE.md) for alternatives and when to revisit them.
+See `PROJECT_BRIEF.md`, `ARCHITECTURE.md`, `DEVELOPMENT_ROADMAP.md`, `DEVELOPMENT_LOG.md`, `SIMULATION_MODELS.md`, `VALIDATION_REGISTER.md`, `TESTING.md` and `KNOWN_LIMITATIONS.md`.
